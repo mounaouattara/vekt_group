@@ -1,0 +1,219 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Dancing+Script:wght@400;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", serif;
+  --font-cursive: "Dancing Script", cursive;
+  
+  --color-brand-primary: #F4E3B2; /* Vanilla */
+  --color-brand-accent: #74070E;  /* Blood Red - Consulting */
+  --color-brand-plum: #310E10;    /* Black Bean */
+  
+  /* Bionic / High-Tech White Palette */
+  --color-bionic-bg: #ECF0F3;     /* Soft Tech Gray */
+  --color-bionic-white: #FFFFFF;
+  --color-bionic-text: #1A1A1A;
+  --color-bionic-accent: #0066FF; /* Technical Blue */
+  --color-bionic-shadow-dark: #D1D9E6;
+  --color-bionic-shadow-light: #FFFFFF;
+  
+  --color-bg-main: #310E10;       /* Black Bean (Opening) */
+  --color-bg-card: rgba(255, 255, 255, 0.8);
+  --color-border-subtle: rgba(0, 0, 0, 0.05);
+
+  --animate-marquee: marquee 30s linear infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-white text-black font-sans antialiased selection:bg-black selection:text-white overflow-x-hidden;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display font-bold tracking-tight text-black;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* --- Custom Cursor --- */
+.custom-cursor {
+  @apply fixed top-0 left-0 w-4 h-4 bg-brand-primary rounded-full pointer-events-none z-[9999] mix-blend-difference transition-transform duration-300 ease-out;
+  transform: translate(-50%, -50%);
+}
+
+.custom-cursor.active {
+  @apply scale-[4] bg-brand-accent;
+}
+
+.cursor-trail {
+  @apply fixed top-0 left-0 w-8 h-8 border border-brand-primary/10 rounded-full pointer-events-none z-[9998] transition-transform duration-500 ease-out;
+  transform: translate(-50%, -50%);
+}
+
+/* --- Scroll-Driven Animations (CSS Native) --- */
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(100px) skewY(5deg); }
+  to { opacity: 1; transform: translateY(0) skewY(0); }
+}
+
+.scroll-reveal {
+  view-timeline-name: --reveal;
+  view-timeline-axis: block;
+  animation-name: reveal-up;
+  animation-fill-mode: both;
+  animation-timeline: --reveal;
+  animation-range: entry 10% cover 30%;
+}
+
+@keyframes scale-down {
+  from { transform: scale(1.2); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.scroll-scale {
+  view-timeline-name: --scale;
+  animation-name: scale-down;
+  animation-fill-mode: both;
+  animation-timeline: --scale;
+  animation-range: entry 0% cover 50%;
+}
+
+/* --- Marquee --- */
+.marquee-container {
+  @apply flex overflow-hidden whitespace-nowrap py-12 border-y border-brand-primary/5;
+}
+
+.marquee-content {
+  @apply flex animate-marquee;
+}
+
+/* --- Kinetic Text --- */
+.kinetic-char {
+  @apply inline-block transition-all duration-500 hover:text-brand-accent hover:-translate-y-2 hover:scale-110;
+}
+
+/* --- Image Reveal --- */
+.image-reveal-mask {
+  @apply relative overflow-hidden;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 1.2s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.image-reveal-mask.active {
+  clip-path: inset(0 0 0 0);
+}
+
+/* --- Bionic Neumorphism --- */
+.bionic-drop {
+  background: var(--color-bionic-bg);
+  box-shadow: 18px 18px 30px var(--color-bionic-shadow-dark), 
+              -18px -18px 30px var(--color-bionic-shadow-light);
+}
+
+.bionic-inner {
+  background: var(--color-bionic-bg);
+  box-shadow: inset 18px 18px 30px var(--color-bionic-shadow-dark), 
+              inset -18px -18px 30px var(--color-bionic-shadow-light);
+}
+
+.bionic-card {
+  @apply bg-bionic-bg rounded-[3rem] border border-white/40;
+  box-shadow: 10px 10px 20px var(--color-bionic-shadow-dark), 
+              -10px -10px 20px var(--color-bionic-shadow-light);
+}
+
+.bionic-capsule {
+  @apply rounded-full bg-bionic-white border border-white/60 shadow-sm;
+}
+
+/* --- Poster Aesthetic --- */
+.poster-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.08;
+  background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+  filter: contrast(150%) brightness(100%);
+}
+
+.brand-glow-bg {
+  background: radial-gradient(circle at 50% 50%, rgba(113, 0, 20, 0.15) 0%, transparent 80%);
+}
+
+.poster-title {
+  @apply font-serif lowercase tracking-tighter leading-[0.8];
+  font-weight: 900;
+  letter-spacing: -0.05em;
+}
+
+.text-outline {
+  -webkit-text-stroke: 1px rgba(242, 241, 237, 0.1);
+  color: transparent;
+}
+
+/* --- Alignments & Layout --- */
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 3rem;
+}
+
+.footer-label {
+  @apply text-brand-accent font-display font-black text-[10px] uppercase tracking-[0.4em] mb-6 block;
+}
+
+.footer-link {
+  @apply text-brand-primary/20 hover:text-brand-primary transition-colors text-sm font-medium block mb-3;
+}
+
+/* --- Cards & Buttons --- */
+.card-poster {
+  @apply relative overflow-hidden rounded-3xl border border-brand-primary/5 bg-brand-primary/[0.02] backdrop-blur-3xl transition-all duration-700;
+}
+
+.btn-brand {
+  @apply px-10 py-4 rounded-full bg-brand-accent text-bg-main font-display font-black text-[10px] uppercase tracking-[0.2em] hover:scale-105 transition-all duration-500 shadow-xl;
+}
+
+.btn-outline-poster {
+  @apply px-10 py-4 rounded-full border border-brand-primary/10 text-brand-primary/60 font-display font-black text-[10px] uppercase tracking-[0.2em] hover:bg-brand-primary/5 hover:text-brand-primary transition-all duration-500;
+}
+
+/* --- Decorations --- */
+.floating-orb {
+  @apply absolute rounded-full blur-[80px] opacity-20 animate-pulse;
+}
+
+.scanline-v2 {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent 50%, rgba(0, 0, 0, 0.2) 50%);
+  background-size: 100% 2px;
+  opacity: 0.1;
+}
+
+/* --- Magnetic Orbit --- */
+.magnetic-wrap {
+  display: inline-block;
+  transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
